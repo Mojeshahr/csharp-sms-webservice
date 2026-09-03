@@ -1,0 +1,135 @@
+<div align="center">
+
+<a href="https://payam-resan.com">
+  <img src=".github/assets/logo.svg" width="64" height="64" alt="Payam Resan">
+</a>
+
+<h1>C# examples for the Payam Resan SMS web service</h1>
+
+Talk to the <a href="https://payam-resan.com"><b>Payam Resan SMS panel</b></a> from C#<br>
+One runnable file per API method, with no dependencies
+
+[![API](https://img.shields.io/badge/API-V3-0a7cbd)](https://payam-resan.com)
+[![.NET](https://img.shields.io/badge/.NET-10-512bd4)](https://dotnet.microsoft.com)
+[![Dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)](#quick-start)
+[![License](https://img.shields.io/badge/license-MIT-6e7781)](LICENSE)
+
+<a href="README.md">فارسی</a> · <b>English</b>
+
+</div>
+
+<sub>Looking for another language? The same examples exist for the others at
+[github.com/Mojeshahr](https://github.com/Mojeshahr).</sub>
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/Mojeshahr/csharp-sms-webservice.git
+cd csharp-sms-webservice
+
+export PAYAM_RESAN_API_KEY='123456-XXXXXXXXXXXXXXX'
+export PAYAM_RESAN_SENDER='30004040'
+
+dotnet run examples/v3/account-info.cs
+```
+
+No NuGet package and no project file. Each example is a .NET 10 file-based app
+using only `HttpClient` and `System.Text.Json`, both part of the framework.
+
+Start with `account-info.cs`. It sends nothing, spends no credit, and if it
+answers then both the key and the connection are fine.
+
+## Before sending anything real
+
+There is a sandbox server that answers exactly like production but sends no
+message and spends no credit. Swap `V3` for `V3SandBox` in the URL. The one
+exception is `TokenList`, which the sandbox does not implement.
+
+## The methods
+
+| Example | Method | What it does |
+|---|---|---|
+| [account-info.cs](examples/v3/account-info.cs) | `AccountInfo` | Credit and active lines |
+| [send.cs](examples/v3/send.cs) | `Send` | Simple send over `GET` |
+| [send-bulk.cs](examples/v3/send-bulk.cs) | `SendBulk` | One text to many recipients, with tracking ids |
+| [send-multiple.cs](examples/v3/send-multiple.cs) | `SendMultiple` | A separate text per recipient |
+| [token-list.cs](examples/v3/token-list.cs) | `TokenList` | The account's templates |
+| [send-token-single.cs](examples/v3/send-token-single.cs) | `SendTokenSingle` | Send a template to one number |
+| [send-token-single-get.cs](examples/v3/send-token-single-get.cs) | `SendTokenSingle` | The same, over `GET` |
+| [send-token-multi.cs](examples/v3/send-token-multi.cs) | `SendTokenMulti` | One template, many recipients |
+| [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | Status by the service's id |
+| [status-by-user-trace-id.cs](examples/v3/status-by-user-trace-id.cs) | `StatusByUserTraceId` | Status by your own id |
+| [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | Messages people sent to your lines |
+
+## On an older .NET
+
+File-based apps arrived in .NET 10. On anything earlier, paste the body of an
+example into your own project. The code itself is unchanged, because it needs
+nothing beyond the base class library.
+
+## Using this in your own project
+
+Every example is deliberately free of any dependency on this repository, so
+copying the body into your own service is enough. If you would rather work with
+typed classes than with `JsonNode`, change only the response-reading part; the
+request shape is the same:
+
+```csharp
+public record SendResult(long Id, long? UserTraceId);
+public record SendResponse(bool Success, int? ErrorCode, string? Error, SendResult[]? Result);
+```
+
+An installable NuGet package is planned and will be published in its own
+repository.
+
+## Things that will save you time
+
+**`EnsureSuccessStatusCode` proves nothing here.** The service answers `200` to
+everything, including a wrong key. Decide on the `Success` field. Every example
+here does.
+
+**Build the body with `JsonObject`, not an anonymous type.** A .NET 10
+file-based app runs with reflection-based serialization disabled, so
+`PostAsJsonAsync` with an anonymous type fails at runtime rather than at compile
+time.
+
+**Recipient numbers carry no leading zero.** Use `9121112222`, or
+`989121112222` with the country code. A number that does not start with `9` or
+`989` returns error code `13`.
+
+**Do not encode the text twice.** In `send.cs`, `FormUrlEncodedContent` already
+does it once. Call `UrlEncode` beforehand and the message arrives full of
+`%D8`.
+
+**Send a unique `UserTraceId` per recipient.** After a timeout it is the only
+way to learn whether the message was registered.
+
+## Key safety
+
+The key is a secret. It does not belong in a code repository, in browser
+JavaScript, or in a mobile app bundle. It belongs in an environment variable,
+which is where every example here reads it from.
+
+If a key leaks, issue a new one from the panel. A deleted key never comes back.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `examples/v3/` | One self-contained example per service operation |
+| `.env.example` | The environment variables the examples read |
+
+The `v3` in the path is deliberate. A new service version means a new
+`examples/v<n>/`, with the existing folder left alone.
+
+## Documentation and support
+
+The full guide is at [docs.payam-resan.com](https://docs.payam-resan.com). The
+machine-readable OpenAPI description is in
+[sms-webservice-spec](https://github.com/Mojeshahr/sms-webservice-spec).
+
+## License
+
+MIT. Full text in [`LICENSE`](LICENSE).
