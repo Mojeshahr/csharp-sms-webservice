@@ -89,7 +89,7 @@ public record SendResponse(bool Success, int? ErrorCode, string? Error, SendResu
 
 ## چند نکته که وقت‌تان را می‌خرد
 
-**`EnsureSuccessStatusCode` اینجا چیزی ثابت نمی‌کند.** سرویس همیشه `200`
+**متد `EnsureSuccessStatusCode` اینجا چیزی ثابت نمی‌کند.** سرویس همیشه `200`
 برمی‌گرداند، حتی وقتی کلید اشتباه است. تصمیم را از فیلد `Success` بگیرید. هر
 نمونه اینجا همین کار را می‌کند.
 
@@ -136,4 +136,4 @@ public record SendResponse(bool Success, int? ErrorCode, string? Error, SendResu
 
 ## مجوز
 
-MIT. متن کامل در [`LICENSE`](LICENSE).
+منتشرشده با مجوز MIT. متن کامل در [`LICENSE`](LICENSE).
