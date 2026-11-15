@@ -20,7 +20,7 @@ var query = new Dictionary<string, string>
     ["p1"] = "123456",
 };
 
-var url = "https://api.sms-webservice.com/api/V3/SendTokenSingle?"
+var url = "https://www.payam-resan.com/api/V3/SendTokenSingle?"
     + await new FormUrlEncodedContent(query).ReadAsStringAsync();
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };

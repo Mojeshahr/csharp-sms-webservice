@@ -21,7 +21,7 @@ var query = new Dictionary<string, string>
 
 // FormUrlEncodedContent دقیقاً یک بار encode می‌کند. اگر متن را خودتان هم پیش
 // از این UrlEncode کنید، پیامک با نویسه‌های %D8 به گوشی می‌رسد.
-var url = "https://api.sms-webservice.com/api/V3/Send?"
+var url = "https://www.payam-resan.com/api/V3/Send?"
     + await new FormUrlEncodedContent(query).ReadAsStringAsync();
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };

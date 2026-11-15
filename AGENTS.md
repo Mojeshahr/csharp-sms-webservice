@@ -1,7 +1,7 @@
 # Working with this repository
 
 You are looking at runnable C# examples for the **Payam Resan** SMS web service
-(`api.sms-webservice.com`, API V3), an Iranian SMS provider. Someone is probably
+(`www.payam-resan.com`, API V3), an Iranian SMS provider. Someone is probably
 asking you to add SMS to their project.
 
 Copy the example that matches the method, adapt it, and keep the rules below.
@@ -132,7 +132,7 @@ URL, the web server access log and the `Referer` header. Same for
 body:
 
 ```csharp
-var url = "https://api.sms-webservice.com/api/V3/Send?"
+var url = "https://www.payam-resan.com/api/V3/Send?"
     + await new FormUrlEncodedContent(query).ReadAsStringAsync();
 ```
 

@@ -61,6 +61,8 @@ dotnet run examples/v3/account-info.cs
 | [token-list.cs](examples/v3/token-list.cs) | `TokenList` | فهرست قالب‌ها |
 | [send-token-single.cs](examples/v3/send-token-single.cs) | `SendTokenSingle` | ارسال قالب به یک شماره |
 | [send-token-single-get.cs](examples/v3/send-token-single-get.cs) | `SendTokenSingle` | همان، با `GET` |
+| [send-token-single-concat-param.cs](examples/v3/send-token-single-concat-param.cs) | `SendTokenSingleConcatParam` | مقادیر قالب در رشته `p` با جداکننده نقطه‌ویرگول |
+| [send-token-single-concat-param-get.cs](examples/v3/send-token-single-concat-param-get.cs) | `SendTokenSingleConcatParam` | همان، با `GET` |
 | [send-token-multi.cs](examples/v3/send-token-multi.cs) | `SendTokenMulti` | یک قالب، چند گیرنده |
 | [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | وضعیت با شناسه سامانه |
 | [status-by-user-trace-id.cs](examples/v3/status-by-user-trace-id.cs) | `StatusByUserTraceId` | وضعیت با شناسه خودتان |

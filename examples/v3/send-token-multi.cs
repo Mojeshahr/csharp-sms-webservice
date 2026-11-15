@@ -38,7 +38,7 @@ var payload = new JsonObject
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 
 var body = new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json");
-var answer = await http.PostAsync("https://api.sms-webservice.com/api/V3/SendTokenMulti", body);
+var answer = await http.PostAsync("https://www.payam-resan.com/api/V3/SendTokenMulti", body);
 var response = JsonNode.Parse(await answer.Content.ReadAsStringAsync());
 
 if (response?["Success"]?.GetValue<bool>() != true)
