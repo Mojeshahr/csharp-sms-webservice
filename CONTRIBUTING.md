@@ -16,6 +16,7 @@ Each file is a top-level-statements program, run with .NET 10 file-based apps:
 
 ```bash
 dotnet run examples/v3/account-info.cs
+dotnet run examples/v4/get-account-info.cs
 ```
 
 The same rule rules out helpers from this repository. There is no shared client
@@ -49,7 +50,7 @@ An array of `JsonObject` is fine either way, because those are already nodes.
 
 ## Rule three: the examples are the documentation
 
-Each file carries `// docs:start` and `// docs:end`. The region between them is
+Each V3 and V4 file carries `// docs:start` and `// docs:end`. The region between them is
 lifted verbatim into the method's page on docs.payam-resan.com, so it is read by
 people who have never seen this repository.
 
@@ -64,10 +65,11 @@ Two consequences:
 The full contract lives in the `handbook` repository, section `docs-site`, file
 `code-samples.md`.
 
-## Rule four: check Success, never the status code
+## Rule four: check the response success field, never the status code
 
-The service answers `200` to everything, including a wrong key and an empty
-account. `EnsureSuccessStatusCode()` therefore proves nothing, and an example
+V3 uses `Success`; V4 uses lowercase `success`. Both versions can return an
+error envelope even when the HTTP response is not a normal success. A non-2xx
+response may not have the normal envelope. `EnsureSuccessStatusCode()` therefore proves nothing, and an example
 that calls it teaches the wrong thing.
 
 ```csharp
@@ -95,6 +97,7 @@ Example numbers are `9121112222` upward and the example key is
 | Path | What it holds |
 |---|---|
 | `examples/v3/` | one self-contained file per service operation |
+| `examples/v4/` | V4 examples for messaging, OTP, campaigns, status, and phonebook operations |
 | `.env.example` | the environment variables the examples read |
 
 ## Before every commit
@@ -103,10 +106,11 @@ Run each file. There is no compile-only check worth trusting here, because the
 failures that matter are the runtime ones described in rule two:
 
 ```bash
-for f in examples/v3/*.cs; do dotnet run "$f" || echo "FAILED $f"; done
+for f in examples/v3/*.cs examples/v4/*.cs; do dotnet run "$f" || echo "FAILED $f"; done
 ```
 
-Point them at `api/V3SandBox/` first so no real message goes out.
+Point V3 at `api/V3SandBox/` and V4 at `uapi/v4/sandbox` first so no real
+message goes out.
 
 ## Git
 

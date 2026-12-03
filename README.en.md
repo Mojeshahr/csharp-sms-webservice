@@ -9,7 +9,7 @@
 Talk to the <a href="https://payam-resan.com"><b>Payam Resan SMS panel</b></a> from C#<br>
 One runnable file per API method, with no dependencies
 
-[![API](https://img.shields.io/badge/API-V3-0a7cbd)](https://payam-resan.com)
+[![API](https://img.shields.io/badge/API-V3%20%2B%20V4-0a7cbd)](https://payam-resan.com)
 [![.NET](https://img.shields.io/badge/.NET-10-512bd4)](https://dotnet.microsoft.com)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)](#quick-start)
 [![License](https://img.shields.io/badge/license-MIT-6e7781)](LICENSE)
@@ -41,11 +41,19 @@ using only `HttpClient` and `System.Text.Json`, both part of the framework.
 Start with `account-info.cs`. It sends nothing, spends no credit, and if it
 answers then both the key and the connection are fine.
 
+The V4 examples live in `examples/v4/` and use the `uapi/v4` endpoints. Start
+with the corresponding account check:
+
+```bash
+dotnet run examples/v4/get-account-info.cs
+```
+
 ## Before sending anything real
 
 There is a sandbox server that answers exactly like production but sends no
-message and spends no credit. Swap `V3` for `V3SandBox` in the URL. The one
-exception is `TokenList`, which the sandbox does not implement.
+message and spends no credit. For V3, swap `V3` for `V3SandBox` in the URL; for
+V4, use `uapi/v4/sandbox`. The one exception is `TokenList`, which the V3
+sandbox does not implement.
 
 ## The methods
 
@@ -64,6 +72,20 @@ exception is `TokenList`, which the sandbox does not implement.
 | [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | Status by the service's id |
 | [status-by-user-trace-id.cs](examples/v3/status-by-user-trace-id.cs) | `StatusByUserTraceId` | Status by your own id |
 | [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | Messages people sent to your lines |
+
+### V4
+
+V4 adds campaigns, phonebook operations, and voice OTP alongside sending and
+delivery status. Every example sends the `source-app: fsc-csharp` header.
+
+| Group | Examples |
+|---|---|
+| Account and inbox | [get-account-info.cs](examples/v4/get-account-info.cs), [get-inbox.cs](examples/v4/get-inbox.cs), [get-token.cs](examples/v4/get-token.cs) |
+| Sending | [send.cs](examples/v4/send.cs), [send-bulk.cs](examples/v4/send-bulk.cs), [send-multiple.cs](examples/v4/send-multiple.cs) |
+| OTP and templates | [send-otp.cs](examples/v4/send-otp.cs), [send-voice-otp.cs](examples/v4/send-voice-otp.cs), [send-token-single.cs](examples/v4/send-token-single.cs), [send-token-multi.cs](examples/v4/send-token-multi.cs) |
+| Status | [status-by-id.cs](examples/v4/status-by-id.cs), [status-by-user-trace-id.cs](examples/v4/status-by-user-trace-id.cs) |
+| Campaigns | [campaign-draft.cs](examples/v4/campaign-draft.cs), [campaign-submit.cs](examples/v4/campaign-submit.cs), [campaign-get.cs](examples/v4/campaign-get.cs), [campaign-search.cs](examples/v4/campaign-search.cs), [campaign-recipients.cs](examples/v4/campaign-recipients.cs), [campaign-draft-finalize.cs](examples/v4/campaign-draft-finalize.cs) |
+| Phonebook | [phonebook-groups.cs](examples/v4/phonebook-groups.cs), [phonebook-group.cs](examples/v4/phonebook-group.cs), [phonebook-group-with-contacts.cs](examples/v4/phonebook-group-with-contacts.cs), [phonebook-contacts.cs](examples/v4/phonebook-contacts.cs), [phonebook-contacts-remove.cs](examples/v4/phonebook-contacts-remove.cs) |
 
 ## On an older .NET
 
@@ -121,6 +143,7 @@ If a key leaks, issue a new one from the panel. A deleted key never comes back.
 | Path | What it holds |
 |---|---|
 | `examples/v3/` | One self-contained example per service operation |
+| `examples/v4/` | Self-contained V4 examples, including campaigns and phonebook operations |
 | `.env.example` | The environment variables the examples read |
 
 The `v3` in the path is deliberate. A new service version means a new

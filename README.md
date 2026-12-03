@@ -9,7 +9,7 @@
 اتصال به وب‌سرویس <a href="https://payam-resan.com"><b>پنل پیامکی پیام رسان</b></a> با C# و دات‌نت<br>
 یک فایل قابل اجرا به‌ازای هر متد سرویس، بدون هیچ وابستگی
 
-[![API](https://img.shields.io/badge/API-V3-0a7cbd)](https://payam-resan.com)
+[![API](https://img.shields.io/badge/API-V3%20%2B%20V4-0a7cbd)](https://payam-resan.com)
 [![.NET](https://img.shields.io/badge/.NET-10-512bd4)](https://dotnet.microsoft.com)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)](#شروع-سریع)
 [![License](https://img.shields.io/badge/license-MIT-6e7781)](LICENSE)
@@ -42,11 +42,19 @@ dotnet run examples/v3/account-info.cs
 با `account-info.cs` شروع کنید: چیزی ارسال نمی‌کند، اعتباری مصرف نمی‌کند، و اگر
 جواب داد یعنی کلید و اتصال هر دو سالم‌اند.
 
+نمونه‌های نسخه ۴ در `examples/v4/` هستند و از نشانی `uapi/v4` استفاده می‌کنند.
+برای شروع همان بررسی حساب را با این فایل اجرا کنید:
+
+```bash
+dotnet run examples/v4/get-account-info.cs
+```
+
 ## پیش از ارسال واقعی
 
 یک سرور آزمایشی هست که مثل سرور عملیاتی جواب می‌دهد ولی پیامکی نمی‌فرستد و
-اعتباری مصرف نمی‌کند. کافی است `V3` در نشانی را با `V3SandBox` عوض کنید. تنها
-استثنا `TokenList` است که روی آن سرور پیاده نشده.
+اعتباری مصرف نمی‌کند. در نمونه‌های V3 کافی است `V3` در نشانی را با `V3SandBox`
+عوض کنید؛ در V4 از `uapi/v4/sandbox` استفاده کنید. `TokenList` روی sandbox
+V3 پیاده نشده است.
 
 ## متدها
 
@@ -67,6 +75,24 @@ dotnet run examples/v3/account-info.cs
 | [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | وضعیت با شناسه سامانه |
 | [status-by-user-trace-id.cs](examples/v3/status-by-user-trace-id.cs) | `StatusByUserTraceId` | وضعیت با شناسه خودتان |
 | [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | پیامک‌های رسیده |
+
+</div>
+
+### نسخه ۴
+
+نسخه ۴ علاوه بر ارسال و گزارش وضعیت، کمپین، دفترچه تلفن و OTP صوتی را هم پوشش
+می‌دهد. همه نمونه‌ها از هدر `source-app: fsc-csharp` استفاده می‌کنند.
+
+<div dir="rtl">
+
+| گروه | نمونه‌ها |
+|---|---|
+| حساب و پیام‌های ورودی | [get-account-info.cs](examples/v4/get-account-info.cs)، [get-inbox.cs](examples/v4/get-inbox.cs)، [get-token.cs](examples/v4/get-token.cs) |
+| ارسال | [send.cs](examples/v4/send.cs)، [send-bulk.cs](examples/v4/send-bulk.cs)، [send-multiple.cs](examples/v4/send-multiple.cs) |
+| OTP و قالب | [send-otp.cs](examples/v4/send-otp.cs)، [send-voice-otp.cs](examples/v4/send-voice-otp.cs)، [send-token-single.cs](examples/v4/send-token-single.cs)، [send-token-multi.cs](examples/v4/send-token-multi.cs) |
+| وضعیت | [status-by-id.cs](examples/v4/status-by-id.cs)، [status-by-user-trace-id.cs](examples/v4/status-by-user-trace-id.cs) |
+| کمپین | [campaign-draft.cs](examples/v4/campaign-draft.cs)، [campaign-submit.cs](examples/v4/campaign-submit.cs)، [campaign-get.cs](examples/v4/campaign-get.cs)، [campaign-search.cs](examples/v4/campaign-search.cs)، [campaign-recipients.cs](examples/v4/campaign-recipients.cs)، [campaign-draft-finalize.cs](examples/v4/campaign-draft-finalize.cs) |
+| دفترچه تلفن | [phonebook-groups.cs](examples/v4/phonebook-groups.cs)، [phonebook-group.cs](examples/v4/phonebook-group.cs)، [phonebook-group-with-contacts.cs](examples/v4/phonebook-group-with-contacts.cs)، [phonebook-contacts.cs](examples/v4/phonebook-contacts.cs)، [phonebook-contacts-remove.cs](examples/v4/phonebook-contacts-remove.cs) |
 
 </div>
 
@@ -123,6 +149,7 @@ public record SendResponse(bool Success, int? ErrorCode, string? Error, SendResu
 | مسیر | چه چیزی دارد |
 |---|---|
 | `examples/v3/` | یک نمونه مستقل به‌ازای هر عملیات سرویس |
+| `examples/v4/` | نمونه‌های مستقل API نسخه ۴، شامل کمپین و دفترچه تلفن |
 | `.env.example` | نمونه متغیرهای محیطی |
 
 </div>
