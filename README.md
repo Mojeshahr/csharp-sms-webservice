@@ -56,43 +56,62 @@ dotnet run examples/v4/get-account-info.cs
 عوض کنید؛ در V4 از `uapi/v4/sandbox` استفاده کنید. `TokenList` روی sandbox
 V3 پیاده نشده است.
 
-## متدها
+## متدهای نسخه ۳
 
 <div dir="rtl">
 
-| نمونه | متد | کار |
+| نمونه | متد سرویس | کار |
 |---|---|---|
 | [account-info.cs](examples/v3/account-info.cs) | `AccountInfo` | اعتبار و خطوط فعال |
-| [send.cs](examples/v3/send.cs) | `Send` | ارسال ساده با `GET` |
+| [send.cs](examples/v3/send.cs) | `Send` | یک متن به یک یا چند شماره، با GET |
 | [send-bulk.cs](examples/v3/send-bulk.cs) | `SendBulk` | یک متن به چند گیرنده، با شناسه پی‌گیری |
-| [send-multiple.cs](examples/v3/send-multiple.cs) | `SendMultiple` | متن جدا برای هر گیرنده |
-| [token-list.cs](examples/v3/token-list.cs) | `TokenList` | فهرست قالب‌ها |
+| [send-multiple.cs](examples/v3/send-multiple.cs) | `SendMultiple` | متن متفاوت برای هر گیرنده |
 | [send-token-single.cs](examples/v3/send-token-single.cs) | `SendTokenSingle` | ارسال قالب به یک شماره |
-| [send-token-single-get.cs](examples/v3/send-token-single-get.cs) | `SendTokenSingle` | همان، با `GET` |
-| [send-token-single-concat-param.cs](examples/v3/send-token-single-concat-param.cs) | `SendTokenSingleConcatParam` | مقادیر قالب در رشته `p` با جداکننده نقطه‌ویرگول |
-| [send-token-single-concat-param-get.cs](examples/v3/send-token-single-concat-param-get.cs) | `SendTokenSingleConcatParam` | همان، با `GET` |
+| [send-token-single-get.cs](examples/v3/send-token-single-get.cs) | `SendTokenSingle` | همان، با GET |
+| [send-token-single-concat-param.cs](examples/v3/send-token-single-concat-param.cs) | `SendTokenSingleConcatParam` | ارسال قالب با پارامترها در یک رشته |
+| [send-token-single-concat-param-get.cs](examples/v3/send-token-single-concat-param-get.cs) | `SendTokenSingleConcatParam` | همان، با GET |
 | [send-token-multi.cs](examples/v3/send-token-multi.cs) | `SendTokenMulti` | یک قالب، چند گیرنده |
+| [token-list.cs](examples/v3/token-list.cs) | `TokenList` | فهرست قالب‌ها و وضعیت تأییدشان |
 | [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | وضعیت با شناسه سامانه |
 | [status-by-user-trace-id.cs](examples/v3/status-by-user-trace-id.cs) | `StatusByUserTraceId` | وضعیت با شناسه خودتان |
-| [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | پیامک‌های رسیده |
+| [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | پیامک‌های رسیده به خطوط شما |
 
 </div>
 
-### نسخه ۴
+هر نسخه جدول مستقل خود را دارد تا مسیر و قرارداد API با نسخه دیگر اشتباه نشود.
 
-نسخه ۴ علاوه بر ارسال و گزارش وضعیت، کمپین، دفترچه تلفن و OTP صوتی را هم پوشش
-می‌دهد. همه نمونه‌ها از هدر `source-app: fsc-csharp` استفاده می‌کنند.
+## متدهای نسخه ۴
 
 <div dir="rtl">
 
-| گروه | نمونه‌ها |
-|---|---|
-| حساب و پیام‌های ورودی | [get-account-info.cs](examples/v4/get-account-info.cs)، [get-inbox.cs](examples/v4/get-inbox.cs)، [get-token.cs](examples/v4/get-token.cs) |
-| ارسال | [send.cs](examples/v4/send.cs)، [send-bulk.cs](examples/v4/send-bulk.cs)، [send-multiple.cs](examples/v4/send-multiple.cs) |
-| OTP و قالب | [send-otp.cs](examples/v4/send-otp.cs)، [send-voice-otp.cs](examples/v4/send-voice-otp.cs)، [send-token-single.cs](examples/v4/send-token-single.cs)، [send-token-multi.cs](examples/v4/send-token-multi.cs) |
-| وضعیت | [status-by-id.cs](examples/v4/status-by-id.cs)، [status-by-user-trace-id.cs](examples/v4/status-by-user-trace-id.cs) |
-| کمپین | [campaign-draft.cs](examples/v4/campaign-draft.cs)، [campaign-submit.cs](examples/v4/campaign-submit.cs)، [campaign-get.cs](examples/v4/campaign-get.cs)، [campaign-search.cs](examples/v4/campaign-search.cs)، [campaign-recipients.cs](examples/v4/campaign-recipients.cs)، [campaign-draft-finalize.cs](examples/v4/campaign-draft-finalize.cs) |
-| دفترچه تلفن | [phonebook-groups.cs](examples/v4/phonebook-groups.cs)، [phonebook-group.cs](examples/v4/phonebook-group.cs)، [phonebook-group-with-contacts.cs](examples/v4/phonebook-group-with-contacts.cs)، [phonebook-contacts.cs](examples/v4/phonebook-contacts.cs)، [phonebook-contacts-remove.cs](examples/v4/phonebook-contacts-remove.cs) |
+| نمونه | روش HTTP و مسیر | کار |
+|---|---|---|
+| [get-account-info.cs](examples/v4/get-account-info.cs) | `POST /GetAccountInfo` | اعتبار و خطوط مجاز |
+| [send.cs](examples/v4/send.cs) | `POST /Send` | یک متن به گیرندگان با شناسه پی‌گیری |
+| [send-bulk.cs](examples/v4/send-bulk.cs) | `POST /SendBulk` | یک متن به چند گیرنده |
+| [send-multiple.cs](examples/v4/send-multiple.cs) | `POST /SendMultiple` | متن متفاوت برای هر گیرنده |
+| [send-otp.cs](examples/v4/send-otp.cs) | `POST /SendOtp` | کد پیامکی ۴ تا ۸ رقمی بدون قالب اختصاصی |
+| [send-voice-otp.cs](examples/v4/send-voice-otp.cs) | `POST /SendVoiceOtp` | کد ۴ تا ۸ رقمی با تماس صوتی |
+| [send-token-multi.cs](examples/v4/send-token-multi.cs) | `POST /SendTokenMulti` | یک قالب تأییدشده برای چند گیرنده |
+| [send-token-single.cs](examples/v4/send-token-single.cs) | `POST /SendTokenSingle` | قالب با پارامترهای جداگانه |
+| [send-token-single-get.cs](examples/v4/send-token-single-get.cs) | `GET /SendTokenSingle` | همان، با پارامترهای نشانی |
+| [send-token-single-concat-param.cs](examples/v4/send-token-single-concat-param.cs) | `POST /SendTokenSingleConcatParam` | قالب با پارامترهای جداشده با نقطه‌ویرگول |
+| [send-token-single-concat-param-get.cs](examples/v4/send-token-single-concat-param-get.cs) | `GET /SendTokenSingleConcatParam` | همان، با پارامترهای نشانی |
+| [get-token.cs](examples/v4/get-token.cs) | `POST /GetToken` | فهرست قالب‌ها و وضعیت تأیید |
+| [status-by-id.cs](examples/v4/status-by-id.cs) | `POST /StatusById` | وضعیت تحویل با شناسه پیام‌ها |
+| [status-by-user-trace-id.cs](examples/v4/status-by-user-trace-id.cs) | `POST /StatusByUserTraceId` | وضعیت تحویل با شناسه‌های پی‌گیری شما |
+| [get-inbox.cs](examples/v4/get-inbox.cs) | `POST /GetInbox` | پیام‌های خوانده‌نشده |
+| [phonebook-groups.cs](examples/v4/phonebook-groups.cs) | `POST /phonebook/groups` | فهرست گروه‌های دفترچه تلفن |
+| [phonebook-group.cs](examples/v4/phonebook-group.cs) | `POST /phonebook/group` | ساخت گروه |
+| [phonebook-group-with-contacts.cs](examples/v4/phonebook-group-with-contacts.cs) | `POST /phonebook/group-with-contacts` | ساخت گروه همراه مخاطبان |
+| [phonebook-contacts.cs](examples/v4/phonebook-contacts.cs) | `POST /phonebook/contacts` | افزودن یا ویرایش مخاطبان گروه |
+| [phonebook-contacts-remove.cs](examples/v4/phonebook-contacts-remove.cs) | `POST /phonebook/contacts/remove` | حذف مخاطبان گروه |
+| [campaign-draft.cs](examples/v4/campaign-draft.cs) | `POST /campaign/draft` | پیش‌نویس و برآورد هزینه بدون ارسال |
+| [campaign-draft-finalize.cs](examples/v4/campaign-draft-finalize.cs) | `POST /campaign/draft/finalize` | نهایی‌سازی پیش‌نویس برای ارسال |
+| [campaign-submit.cs](examples/v4/campaign-submit.cs) | `POST /campaign/submit` | ساخت و نهایی‌سازی کمپین |
+| [campaign-get.cs](examples/v4/campaign-get.cs) | `POST /campaign/get` | پیشرفت و هزینه کمپین |
+| [campaign-search.cs](examples/v4/campaign-search.cs) | `POST /campaign/search` | جست‌وجوی صفحه‌به‌صفحه کمپین‌ها |
+| [campaign-recipients.cs](examples/v4/campaign-recipients.cs) | `POST /campaign/recipients` | گیرندگان و وضعیت آن‌ها |
 
 </div>
 

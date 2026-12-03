@@ -55,37 +55,54 @@ message and spends no credit. For V3, swap `V3` for `V3SandBox` in the URL; for
 V4, use `uapi/v4/sandbox`. The one exception is `TokenList`, which the V3
 sandbox does not implement.
 
-## The methods
+## V3 methods
 
-| Example | Method | What it does |
+| Example | Service method | What it does |
 |---|---|---|
 | [account-info.cs](examples/v3/account-info.cs) | `AccountInfo` | Credit and active lines |
-| [send.cs](examples/v3/send.cs) | `Send` | Simple send over `GET` |
+| [send.cs](examples/v3/send.cs) | `Send` | One text to one or more numbers over GET |
 | [send-bulk.cs](examples/v3/send-bulk.cs) | `SendBulk` | One text to many recipients, with tracking ids |
-| [send-multiple.cs](examples/v3/send-multiple.cs) | `SendMultiple` | A separate text per recipient |
-| [token-list.cs](examples/v3/token-list.cs) | `TokenList` | The account's templates |
+| [send-multiple.cs](examples/v3/send-multiple.cs) | `SendMultiple` | A different text per recipient |
 | [send-token-single.cs](examples/v3/send-token-single.cs) | `SendTokenSingle` | Send a template to one number |
-| [send-token-single-get.cs](examples/v3/send-token-single-get.cs) | `SendTokenSingle` | The same, over `GET` |
-| [send-token-single-concat-param.cs](examples/v3/send-token-single-concat-param.cs) | `SendTokenSingleConcatParam` | Template values in one semicolon-separated `p` string |
-| [send-token-single-concat-param-get.cs](examples/v3/send-token-single-concat-param-get.cs) | `SendTokenSingleConcatParam` | The same, over `GET` |
+| [send-token-single-get.cs](examples/v3/send-token-single-get.cs) | `SendTokenSingle` | The same, over GET |
+| [send-token-single-concat-param.cs](examples/v3/send-token-single-concat-param.cs) | `SendTokenSingleConcatParam` | Send template values in one string |
+| [send-token-single-concat-param-get.cs](examples/v3/send-token-single-concat-param-get.cs) | `SendTokenSingleConcatParam` | The same, over GET |
 | [send-token-multi.cs](examples/v3/send-token-multi.cs) | `SendTokenMulti` | One template, many recipients |
-| [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | Status by the service's id |
+| [token-list.cs](examples/v3/token-list.cs) | `TokenList` | Account templates and approval status |
+| [status-by-id.cs](examples/v3/status-by-id.cs) | `StatusById` | Status by the service id |
 | [status-by-user-trace-id.cs](examples/v3/status-by-user-trace-id.cs) | `StatusByUserTraceId` | Status by your own id |
-| [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | Messages people sent to your lines |
+| [get-inbox.cs](examples/v3/get-inbox.cs) | `GetInbox` | Messages received by your lines |
 
-### V4
+## V4 methods
 
-V4 adds campaigns, phonebook operations, and voice OTP alongside sending and
-delivery status. Every example sends the `source-app: fsc-csharp` header.
-
-| Group | Examples |
-|---|---|
-| Account and inbox | [get-account-info.cs](examples/v4/get-account-info.cs), [get-inbox.cs](examples/v4/get-inbox.cs), [get-token.cs](examples/v4/get-token.cs) |
-| Sending | [send.cs](examples/v4/send.cs), [send-bulk.cs](examples/v4/send-bulk.cs), [send-multiple.cs](examples/v4/send-multiple.cs) |
-| OTP and templates | [send-otp.cs](examples/v4/send-otp.cs), [send-voice-otp.cs](examples/v4/send-voice-otp.cs), [send-token-single.cs](examples/v4/send-token-single.cs), [send-token-multi.cs](examples/v4/send-token-multi.cs) |
-| Status | [status-by-id.cs](examples/v4/status-by-id.cs), [status-by-user-trace-id.cs](examples/v4/status-by-user-trace-id.cs) |
-| Campaigns | [campaign-draft.cs](examples/v4/campaign-draft.cs), [campaign-submit.cs](examples/v4/campaign-submit.cs), [campaign-get.cs](examples/v4/campaign-get.cs), [campaign-search.cs](examples/v4/campaign-search.cs), [campaign-recipients.cs](examples/v4/campaign-recipients.cs), [campaign-draft-finalize.cs](examples/v4/campaign-draft-finalize.cs) |
-| Phonebook | [phonebook-groups.cs](examples/v4/phonebook-groups.cs), [phonebook-group.cs](examples/v4/phonebook-group.cs), [phonebook-group-with-contacts.cs](examples/v4/phonebook-group-with-contacts.cs), [phonebook-contacts.cs](examples/v4/phonebook-contacts.cs), [phonebook-contacts-remove.cs](examples/v4/phonebook-contacts-remove.cs) |
+| Example | HTTP method and path | What it does |
+|---|---|---|
+| [get-account-info.cs](examples/v4/get-account-info.cs) | `POST /GetAccountInfo` | Credit and allowed sender lines |
+| [send.cs](examples/v4/send.cs) | `POST /Send` | One text to recipients with tracking ids |
+| [send-bulk.cs](examples/v4/send-bulk.cs) | `POST /SendBulk` | One text to many recipients |
+| [send-multiple.cs](examples/v4/send-multiple.cs) | `POST /SendMultiple` | A different text per recipient |
+| [send-otp.cs](examples/v4/send-otp.cs) | `POST /SendOtp` | Four-to-eight-digit SMS code without a custom template |
+| [send-voice-otp.cs](examples/v4/send-voice-otp.cs) | `POST /SendVoiceOtp` | Four-to-eight-digit code by voice call |
+| [send-token-multi.cs](examples/v4/send-token-multi.cs) | `POST /SendTokenMulti` | One approved template for many recipients |
+| [send-token-single.cs](examples/v4/send-token-single.cs) | `POST /SendTokenSingle` | Template with separate parameters |
+| [send-token-single-get.cs](examples/v4/send-token-single-get.cs) | `GET /SendTokenSingle` | The same, with query parameters |
+| [send-token-single-concat-param.cs](examples/v4/send-token-single-concat-param.cs) | `POST /SendTokenSingleConcatParam` | Template with semicolon-separated parameters |
+| [send-token-single-concat-param-get.cs](examples/v4/send-token-single-concat-param-get.cs) | `GET /SendTokenSingleConcatParam` | The same, with query parameters |
+| [get-token.cs](examples/v4/get-token.cs) | `POST /GetToken` | Account templates and approval status |
+| [status-by-id.cs](examples/v4/status-by-id.cs) | `POST /StatusById` | Delivery status by message ids |
+| [status-by-user-trace-id.cs](examples/v4/status-by-user-trace-id.cs) | `POST /StatusByUserTraceId` | Delivery status by your tracking ids |
+| [get-inbox.cs](examples/v4/get-inbox.cs) | `POST /GetInbox` | Unread incoming messages |
+| [phonebook-groups.cs](examples/v4/phonebook-groups.cs) | `POST /phonebook/groups` | List phonebook groups |
+| [phonebook-group.cs](examples/v4/phonebook-group.cs) | `POST /phonebook/group` | Create a group |
+| [phonebook-group-with-contacts.cs](examples/v4/phonebook-group-with-contacts.cs) | `POST /phonebook/group-with-contacts` | Create a group with contacts |
+| [phonebook-contacts.cs](examples/v4/phonebook-contacts.cs) | `POST /phonebook/contacts` | Add or update group contacts |
+| [phonebook-contacts-remove.cs](examples/v4/phonebook-contacts-remove.cs) | `POST /phonebook/contacts/remove` | Remove group contacts |
+| [campaign-draft.cs](examples/v4/campaign-draft.cs) | `POST /campaign/draft` | Draft and cost estimate without sending |
+| [campaign-draft-finalize.cs](examples/v4/campaign-draft-finalize.cs) | `POST /campaign/draft/finalize` | Finalize a draft for sending |
+| [campaign-submit.cs](examples/v4/campaign-submit.cs) | `POST /campaign/submit` | Create and finalize a campaign |
+| [campaign-get.cs](examples/v4/campaign-get.cs) | `POST /campaign/get` | Campaign progress and cost |
+| [campaign-search.cs](examples/v4/campaign-search.cs) | `POST /campaign/search` | Search campaigns page by page |
+| [campaign-recipients.cs](examples/v4/campaign-recipients.cs) | `POST /campaign/recipients` | Campaign recipients and statuses |
 
 ## On an older .NET
 
