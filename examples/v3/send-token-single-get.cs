@@ -24,6 +24,7 @@ var url = "https://www.payam-resan.com/api/V3/SendTokenSingle?"
     + await new FormUrlEncodedContent(query).ReadAsStringAsync();
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+http.DefaultRequestHeaders.Add("source-app", "fsc-csharp");
 
 var response = JsonNode.Parse(await http.GetStringAsync(url));
 

@@ -25,6 +25,7 @@ var payload = new JsonObject
 };
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+http.DefaultRequestHeaders.Add("source-app", "fsc-csharp");
 
 var body = new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json");
 var answer = await http.PostAsync("https://www.payam-resan.com/api/V3/SendTokenSingleConcatParam", body);
@@ -36,7 +37,7 @@ if (response?["Success"]?.GetValue<bool>() != true)
     return 1;
 }
 
-// این متد UserTraceId در ورودی ندارد، پس در پاسخ null برمی‌گردد. اگر شناسه
+// این متد در ورودی UserTraceId ندارد؛ فیلد پاسخ UserTraceId nullable است و مقدارش را سرویس تعیین می‌کند. اگر شناسه
 // پی‌گیری لازم دارید، SendTokenMulti را حتی برای یک گیرنده هم می‌شود به کار برد.
 foreach (var message in response["Result"]!.AsArray())
 {

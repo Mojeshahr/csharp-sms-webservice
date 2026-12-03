@@ -19,6 +19,7 @@ var payload = new JsonObject
 };
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+http.DefaultRequestHeaders.Add("source-app", "fsc-csharp");
 
 var body = new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json");
 var answer = await http.PostAsync("https://www.payam-resan.com/api/V3/GetInbox", body);
