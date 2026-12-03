@@ -71,8 +71,10 @@ need for a delivery report. In the GET examples everything is a `string` in a
 
 ## Rule 3: `Success`, never the HTTP status
 
-The service answers `200` to everything, including a wrong key, an empty account
-and a malformed body. `EnsureSuccessStatusCode()` therefore proves nothing, and
+Normal V3 operations return `200`; the two `SendTokenSingleConcatParam`
+operations also document `429` and `default` responses. A non-2xx response
+may not have the normal envelope. `EnsureSuccessStatusCode()` therefore proves
+nothing, and
 it appears nowhere in this repository on purpose.
 
 ```csharp
@@ -111,6 +113,7 @@ rather than making it work.
 |---|---|---|
 | one text to many people | `SendBulk` | `send-bulk.cs` |
 | a different text per person | `SendMultiple` | `send-multiple.cs` |
+| a template with semicolon parameters | `SendTokenSingleConcatParam` | `send-token-single-concat-param` example |
 | a one-time password or code | `SendTokenSingle` | `send-token-single.cs` |
 | a template to many people | `SendTokenMulti` | `send-token-multi.cs` |
 | delivery status | `StatusByUserTraceId` | `status-by-user-trace-id.cs` |
@@ -182,7 +185,8 @@ for humans and can change.
 
 ## Rule 11: `GetInbox` consumes what it returns
 
-The service hands over each incoming message **once**. Never wire it to a
+Each `GetInbox` call retrieves the current entire inbox and permanently removes
+the returned messages. A later call cannot retrieve them again. Never wire it to a
 controller action: every request consumes unread messages permanently. It
 belongs in a hosted service or scheduled job that writes straight to storage.
 
